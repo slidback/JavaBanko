@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Customer Login</title>
+</head>
+<body>
+<h2>Customer Login</h2>
+<label for="username"></label><input type="text" id="username" placeholder="Username"><br>
+<label for="password"></label><input type="password" id="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+
+<script>
+    function login() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        fetch("/api/customers/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({username, password})
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status) {
+                    localStorage.setItem("customerId", data.id);
+                    alert("Login successful!");
+                    window.location.href = "account_create.html";
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(err => console.error(err));
+    }
+</script>
+</body>
+</html>

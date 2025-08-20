@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Customer Register</title>
+</head>
+<body>
+<h2>Register Customer</h2>
+<label for="username"></label><input type="text" id="username" placeholder="Username">
+<label for="password"></label><input type="password" id="password" placeholder="Password">
+<button onclick="createCustomer()">Register</button>
+
+<script>
+    function createCustomer() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        fetch("http://localhost:8080/api/customers/create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        })
+
+            .then(res => res.text())
+            .then(msg => alert(msg))
+            .catch(err => console.error(err));
+    }
+</script>
+</body>
+</html>
